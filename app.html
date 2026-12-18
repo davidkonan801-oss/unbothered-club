@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hater-to-Hype Converter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #151126;
+            color: #f5f1ff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #39245f, #17112c);
+            padding: 45px 25px;
+            text-align: center;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: #ffd166;
+            font-size: 36px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: white;
+        }
+
+        nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        nav a {
+            color: #ffd166;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        .card {
+            background: #251d3b;
+            border: 1px solid #493765;
+            border-radius: 15px;
+            padding: 28px;
+            margin: 22px 0;
+        }
+
+        h2 {
+            color: #ffd166;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            color: #c9a7ff;
+            font-weight: bold;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 14px;
+            background: #17112c;
+            color: white;
+            border: 1px solid #725699;
+            border-radius: 9px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+        button {
+            background: #ffd166;
+            color: #251d3b;
+            border: none;
+            padding: 13px 20px;
+            margin-top: 16px;
+            margin-right: 8px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffe29b;
+            transform: translateY(-2px);
+        }
+
+        .secondary {
+            background: #62458d;
+            color: white;
+        }
+
+        .secondary:hover {
+            background: #7959a6;
+        }
+
+        .result {
+            display: none;
+            background: #39245f;
+            border-left: 5px solid #ffd166;
+            padding: 22px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .result h3 {
+            color: #ffd166;
+            margin-top: 0;
+        }
+
+        #response {
+            font-size: 19px;
+        }
+
+        .stats {
+            text-align: center;
+            color: #c9a7ff;
+            padding: 15px;
+        }
+
+        .motto {
+            text-align: center;
+            color: #ffd166;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: #c9a7ff;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 27px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>HATER-TO-HYPE CONVERTER</h1>
+            <p>Turn negativity into motivation.</p>
+            <p>Powered by the Unbothered Department.</p>
+        </header>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="scratch.html">Hater Department</a>
+            <a href="resume.html">Resume</a>
+        </nav>
+
+        <div class="card">
+
+            <h2>Submit Your Hater Comment</h2>
+
+            <p>
+                Got some negativity coming your way?
+                Enter it below and let the department handle it.
+            </p>
+
+            <form id="converterForm">
+
+                <label for="comment">
+                    What did they say?
+                </label>
+
+                <textarea
+                    id="comment"
+                    maxlength="300"
+                    placeholder="Example: You'll never accomplish your goals..."
+                    required></textarea>
+
+                <label for="style">
+                    Choose your response style:
+                </label>
+
+                <select id="style">
+                    <option value="confident">Confident</option>
+                    <option value="funny">Funny</option>
+                    <option value="calm">Unbothered</option>
+                    <option value="focused">Motivational</option>
+                </select>
+
+                <button type="submit">
+                    CONVERT THE NEGATIVITY
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary"
+                    id="exampleButton">
+                    TRY AN EXAMPLE
+                </button>
+
+                <button
+                    type="reset"
+                    class="secondary">
+                    CLEAR
+                </button>
+
+            </form>
+
+            <div class="result" id="result" aria-live="polite">
+
+                <h3 id="resultTitle">
+                    DEPARTMENT RESPONSE
+                </h3>
+
+                <p id="category"></p>
+
+                <p id="response"></p>
+
+                <button type="button" id="copyButton">
+                    COPY MY RESPONSE
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Department Report</h2>
+
+            <p>
+                Every negative comment is an opportunity
+                to practice staying focused.
+            </p>
+
+            <div class="stats">
+                <h2 id="counter">0</h2>
+                <p>Negative comments converted this session.</p>
+            </div>
+
+            <p class="motto">
+                Status: UNBOTHERED.
+            </p>
+
+        </div>
+
+        <footer>
+            <p>THE UNBOTHERED CLUB</p>
+            <p>Less reacting. More accomplishing.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const responses = {
+            confident: {
+                doubt: [
+                    "I don't need everyone to believe in me. I just need to keep proving myself.",
+                    "Your opinion doesn't determine my potential. Watch what happens next."
+                ],
+                comparison: [
+                    "I'm running my own race. There is no competition with someone else's journey.",
+                    "I measure progress against who I was yesterday."
+                ],
+                criticism: [
+                    "I take useful feedback, leave the negativity, and keep improving.",
+                    "You can have your opinion. I'll keep building my results."
+                ],
+                general: [
+                    "I have goals to accomplish and no time to lose focus.",
+                    "I know what I'm working toward. That's what matters."
+                ]
+            },
+
+            funny: {
+                doubt: [
+                    "Thank you for your prediction. Unfortunately, the department does not accept that forecast.",
+                    "That negativity has been forwarded to the Department of Unnecessary Opinions."
+                ],
+                comparison: [
+                    "Comparison department is closed today. Please try again never.",
+                    "I'm not accepting applications for my competition."
+                ],
+                criticism: [
+                    "Feedback received, filed, and immediately archived.",
+                    "Your comment has been sent to the recycling department."
+                ],
+                general: [
+                    "Thanks for checking in. My unbothered membership is still active.",
+                    "That's crazy. Anyway, back to the success department."
+                ]
+            },
+
+            calm: {
+                doubt: [
+                    "I understand your perspective, but I am choosing to stay committed to my goals.",
+                    "I can acknowledge doubt without allowing it to control my direction."
+                ],
+                comparison: [
+                    "Everyone has a different journey. I am comfortable with my own pace.",
+                    "My progress does not need to look like anyone else's."
+                ],
+                criticism: [
+                    "I will consider constructive feedback and release the rest.",
+                    "I choose to protect my peace instead of arguing."
+                ],
+                general: [
+                    "Not everything deserves a reaction. My energy is better spent elsewhere.",
+                    "I choose growth over negativity."
+                ]
+            },
+
+            focused: {
+                doubt: [
+                    "Every doubt is another reason to work harder and stay consistent.",
+                    "I will let my preparation and progress speak for me."
+                ],
+                comparison: [
+                    "Eyes forward. My next goal matters more than someone else's timeline.",
+                    "I am focused on becoming better every single day."
+                ],
+                criticism: [
+                    "Take the lesson, improve the process, and keep moving.",
+                    "The best response is continued progress."
+                ],
+                general: [
+                    "Less reacting, more executing. Time to get back to work.",
+                    "My goals need my attention more than negativity does."
+                ]
+            }
+        };
+
+        const form = document.getElementById("converterForm");
+        const result = document.getElementById("result");
+        const comment = document.getElementById("comment");
+        const style = document.getElementById("style");
+
+        let conversions = 0;
+        let lastResponse = "";
+
+        function classifyComment(text) {
+            const lower = text.toLowerCase();
+
+            if (/\b(can't|cannot|never|won't|impossible|fail|failure)\b/.test(lower)) {
+                return "doubt";
+            }
+
+            if (/\b(better|compare|compared|competition|behind|ahead)\b/.test(lower)) {
+                return "comparison";
+            }
+
+            if (/\b(bad|terrible|wrong|weak|slow|stupid|ugly|trash|hate|dislike)\b/.test(lower)) {
+                return "criticism";
+            }
+
+            return "general";
+        }
+
+        function convertComment(text) {
+            const categoryType = classifyComment(text);
+            const selectedStyle = style.value;
+
+            const options = responses[selectedStyle][categoryType];
+
+            let newResponse = options[
+                Math.floor(Math.random() * options.length)
+            ];
+
+            if (options.length > 1 && newResponse === lastResponse) {
+                newResponse = options.find(item => item !== lastResponse);
+            }
+
+            lastResponse = newResponse;
+
+            document.getElementById("category").textContent =
+                "Comment category: " + categoryType.toUpperCase();
+
+            document.getElementById("response").textContent =
+                newResponse;
+
+            result.style.display = "block";
+
+            conversions++;
+
+            document.getElementById("counter").textContent =
+                conversions;
+
+            document.getElementById("resultTitle").textContent =
+                "DEPARTMENT RESPONSE: APPROVED";
+
+        }
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (comment.value.trim() === "") {
+                alert("Please enter a comment first.");
+                return;
+            }
+
+            convertComment(comment.value.trim());
+        });
+
+        document.getElementById("exampleButton")
+            .addEventListener("click", function() {
+
+                const examples = [
+                    "You'll never accomplish your goals.",
+                    "Everyone is doing better than you.",
+                    "You're not good enough.",
+                    "Why are you even trying?"
+                ];
+
+                comment.value = examples[
+                    Math.floor(Math.random() * examples.length)
+                ];
+            });
+
+        document.getElementById("copyButton")
+            .addEventListener("click", async function() {
+
+                const text = document.getElementById("response").textContent;
+
+                try {
+                    await navigator.clipboard.writeText(text);
+                    this.textContent = "COPIED!";
+                } catch (error) {
+                    this.textContent = "COPY NOT AVAILABLE";
+                }
+            });
+
+        form.addEventListener("reset", function() {
+            result.style.display = "none";
+            lastResponse = "";
+        });
+    </script>
+
+</body>
+</html>
